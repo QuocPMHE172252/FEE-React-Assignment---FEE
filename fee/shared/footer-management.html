@@ -1,0 +1,27 @@
+<aside class="sidebar">
+    <h3>Menu</h3>
+    <ul class="sidebar-menu">
+        <li><a href="/fee/management/quiz-management.html"><span class="sidebar-icon"></span> Quiz Management</a></li>
+        <li><a href="/fee/management/question-management.html"><span class="sidebar-icon"></span> Question Management</a></li>
+        <li><a href="/fee/management/user-management.html"><span class="sidebar-icon"></span> User Management</a></li>
+        <li><a href="/fee/management/role-management.html"><span class="sidebar-icon"></span> Role Management</a></li>
+    </ul>
+</aside>
+<script>
+    (function () {
+        try {
+            var current = location.pathname.toLowerCase();
+            var links = document.querySelectorAll('.sidebar-menu a');
+            for (var i = 0; i < links.length; i++) {
+                var href = links[i].getAttribute('href');
+                if (!href) continue;
+                var target = href.toLowerCase();
+                if (current.endsWith(target)) {
+                    links[i].classList.add('active');
+                }
+            }
+        } catch (e) {
+            console.warn('Sidebar active highlight failed', e);
+        }
+    })();
+</script>

@@ -1,0 +1,96 @@
+<header class="app-header">
+	<style>
+		.app-header {
+			position: sticky;
+			top: 0;
+			background: #ffffff;
+			border-bottom: 1px solid #e6eef3;
+			z-index: 100;
+		}
+
+		.app-wrap {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		.app-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 64px;
+		}
+
+		.app-logo {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 800;
+			color: #1f2d3a;
+			text-decoration: none;
+		}
+
+		.app-logo-badge {
+			width: 28px;
+			height: 16px;
+			background: linear-gradient(90deg, #1ea7d6, #5bd3ff);
+			border-radius: 4px;
+			position: relative;
+			display: inline-block;
+		}
+
+		.app-logo-badge::after {
+			content: "";
+			position: absolute;
+			right: -10px;
+			top: 4px;
+			width: 10px;
+			height: 8px;
+			background: #1ea7d6;
+			border-radius: 2px;
+		}
+
+		.app-links a {
+			color: #1f2d3a;
+			text-decoration: none;
+			margin-left: 18px;
+			font-weight: 600;
+		}
+
+		.app-links a:hover {
+			color: #1ea7d6;
+		}
+
+		.app-right {
+			display: flex;
+			align-items: center;
+			gap: 18px;
+		}
+
+		.app-avatar {
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			border: 2px solid #e6eef3;
+			display: grid;
+			place-items: center;
+			text-decoration: none;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, .06);
+			font-size: 18px;
+			background: #fff;
+		}
+	</style>
+	<div class="app-wrap app-nav">
+		<a class="app-logo" href="/"><span class="app-logo-badge"></span><span>Quizzes</span></a>
+		<div class="app-right">
+			<nav class="app-links">
+				<a href="/fee/home.html">Home</a>
+				<a href="/fee/quizzes.html">Quizzes</a>
+				<a href="/management">Management</a>
+				<a href="/fee/about.html">About</a>
+				<a href="/fee/contact.html">Contact</a>
+			</nav>
+			<a class="app-avatar" href="/profile" title="Profile">🙂</a>
+		</div>
+	</div>
+</header>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quizzes - Quizzes</title>
+    <style>
+        :root {
+            --bg: #f7fbfd;
+            --brand: #1ea7d6;
+            --text: #1f2d3a;
+            --muted: #6b7e8c;
+            --card: #ffffff;
+            --border: #e6eef3;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .page {
+            padding: 32px 0 56px;
+        }
+
+        .take-quiz {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .take-quiz-title {
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 800;
+            margin: 0 0 24px;
+        }
+
+        .take-quiz-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .quiz-input {
+            flex: 1;
+            height: 48px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 2px rgba(30, 167, 214, .15);
+        }
+
+        .quiz-btn {
+            background: var(--brand);
+            color: #fff;
+            border: 0;
+            height: 48px;
+            padding: 0 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .quiz-btn:hover {
+            background: #159ac7;
+        }
+
+        .quizzes {
+            padding: 48px 0 64px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 800;
+            margin: 0 0 32px;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .quiz-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+            overflow: hidden;
+        }
+
+        .quiz-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .quiz-content {
+            padding: 20px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .quiz-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .quiz-duration {
+            background: var(--brand);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quiz-desc {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 16px;
+        }
+
+        .quiz-start {
+            width: 100%;
+            background: var(--brand);
+            color: #fff;
+            border: 0;
+            height: 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quiz-start:hover {
+            background: #159ac7;
+        }
+
+        .footer {
+            margin-top: 32px;
+            background: #fff;
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.4fr;
+            gap: 28px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+
+        .logo-badge {
+            width: 28px;
+            height: 16px;
+            background: linear-gradient(90deg, #1ea7d6, #5bd3ff);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .logo-badge::after {
+            content: "";
+            position: absolute;
+            right: -10px;
+            top: 4px;
+            width: 10px;
+            height: 8px;
+            background: #1ea7d6;
+            border-radius: 2px;
+        }
+
+        .footer a {
+            color: #2a87b3;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .take-quiz-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div data-include="shared/header.html"></div>
+	<script src="shared/include.js"></script>
+
+    <main class="wrap page">
+        <section class="take-quiz">
+            <h1 class="take-quiz-title">Take a Quiz</h1>
+            <form class="take-quiz-form">
+                <input class="quiz-input" type="text" placeholder="Enter quiz code to take a quiz" />
+                <button class="quiz-btn" type="button">Take Quiz</button>
+            </form>
+        </section>
+
+        <section class="quizzes">
+            <h2 class="section-title">QUIZZES</h2>
+            <div class="quiz-grid">
+                <article class="quiz-card">
+                    <img class="quiz-image"
+                        src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=180&fit=crop"
+                        alt="Geography Quiz" />
+                    <div class="quiz-content">
+                        <div class="quiz-header">
+                            <h3 class="quiz-name">Capitals of Country</h3>
+                            <span class="quiz-duration">15m</span>
+                        </div>
+                        <p class="quiz-desc">Test your knowledge of country capitals</p>
+                        <button class="quiz-start" type="button">Start</button>
+                    </div>
+                </article>
+                <article class="quiz-card">
+                    <img class="quiz-image"
+                        src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=180&fit=crop"
+                        alt="Entertainment Quiz" />
+                    <div class="quiz-content">
+                        <div class="quiz-header">
+                            <h3 class="quiz-name">Entertainment</h3>
+                            <span class="quiz-duration">20m</span>
+                        </div>
+                        <p class="quiz-desc">Movies, music, and pop culture trivia</p>
+                        <button class="quiz-start" type="button">Start</button>
+                    </div>
+                </article>
+                <article class="quiz-card">
+                    <img class="quiz-image"
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=180&fit=crop"
+                        alt="Science Quiz" />
+                    <div class="quiz-content">
+                        <div class="quiz-header">
+                            <h3 class="quiz-name">Science & Nature</h3>
+                            <span class="quiz-duration">25m</span>
+                        </div>
+                        <p class="quiz-desc">Explore the wonders of science</p>
+                        <button class="quiz-start" type="button">Start</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-grid">
+            <div>
+                <div class="logo"><span class="logo-badge"></span> <span>Quizzes</span></div>
+                <p style="color:var(--muted); max-width:560px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div>
+                <h4>Menu</h4>
+                <div><a href="/">Home</a></div>
+                <div><a href="/quizzes">Quizzes</a></div>
+                <div><a href="/about">About</a></div>
+                <div><a href="/contact">Contact</a></div>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div> <a href="mailto:congdinht2021@gmail.com">congdinht2021@gmail.com</a></div>
+                <div> +84 944 551 356</div>
+                <div>?? 123 Xuan Dinh, Bac Tu Liem, Ha Noi, Viet Nam</div>
+            </div>
+        </div>
+        <div class="copyright"> May 2024 - ReactJS 19</div>
+    </footer>
+</body>
+
+</html>

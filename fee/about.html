@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>About - Quizzes</title>
+	<style>
+		:root {
+			--bg: #f7fbfd;
+			--brand: #1ea7d6;
+			--text: #1f2d3a;
+			--muted: #6b7e8c;
+			--card: #ffffff;
+			--border: #e6eef3;
+		}
+
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+			color: var(--text);
+			background: var(--bg);
+		}
+
+		.wrap {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		/* Header */
+		.header {
+			position: sticky;
+			top: 0;
+			background: #fff;
+			border-bottom: 1px solid var(--border);
+			z-index: 10;
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 64px;
+		}
+
+		.logo {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 800;
+		}
+
+		.logo-badge {
+			width: 28px;
+			height: 16px;
+			background: linear-gradient(90deg, #1ea7d6, #5bd3ff);
+			border-radius: 4px;
+			position: relative;
+		}
+
+		.logo-badge::after {
+			content: "";
+			position: absolute;
+			right: -10px;
+			top: 4px;
+			width: 10px;
+			height: 8px;
+			background: #1ea7d6;
+			border-radius: 2px;
+		}
+
+		.nav a {
+			color: var(--text);
+			text-decoration: none;
+			margin-left: 18px;
+			font-weight: 600;
+		}
+
+		.nav a:hover {
+			color: var(--brand);
+		}
+
+		/* Hero */
+		.hero {
+			display: grid;
+			grid-template-columns: 1.1fr 1fr;
+			align-items: center;
+			gap: 40px;
+			padding: 56px 0;
+		}
+
+		.hero h1 {
+			margin: 0 0 8px;
+			font-size: clamp(22px, 4vw, 28px);
+		}
+
+		.hero p {
+			color: var(--muted);
+			line-height: 1.6;
+		}
+
+		.hero .contact {
+			margin-top: 18px;
+			font-size: 14px;
+		}
+
+		.hero .contact div {
+			margin: 6px 0;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			color: #2a87b3;
+		}
+
+		.ill {
+			aspect-ratio: 1/1;
+			border-radius: 50%;
+			background: radial-gradient(60% 60% at 50% 40%, #bfefff 0%, #8edcff 60%, #5ac9f2 100%);
+			display: grid;
+			place-items: center;
+			padding: 26px;
+		}
+
+		.clip {
+			width: 84%;
+			height: 84%;
+			background: #ffb74d;
+			border-radius: 18px;
+			position: relative;
+			box-shadow: 0 10px 20px rgba(0, 0, 0, .08) inset;
+		}
+
+		.clip::before {
+			content: "";
+			position: absolute;
+			top: -18px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 120px;
+			height: 36px;
+			border-radius: 10px;
+			background: #24333f;
+		}
+
+		.page {
+			position: absolute;
+			inset: 18px;
+			background: #fff;
+			border-radius: 12px;
+			box-shadow: 0 2px 0 #e6eef3 inset;
+			display: grid;
+			gap: 18px;
+			padding: 22px;
+		}
+
+		.page .row {
+			height: 16px;
+			background: #e6f5ff;
+			border-radius: 8px;
+		}
+
+		.tick {
+			width: 22px;
+			height: 22px;
+			border-radius: 6px;
+			background: #1cc77a;
+		}
+
+		.pencil {
+			position: absolute;
+			right: -30px;
+			bottom: 22px;
+			width: 120px;
+			height: 28px;
+			background: linear-gradient(90deg, #9aa7ff, #5a70ff);
+			border-radius: 6px;
+			transform: rotate(-20deg);
+		}
+
+		.clock {
+			position: absolute;
+			right: -24px;
+			bottom: -24px;
+			width: 120px;
+			height: 120px;
+			border-radius: 50%;
+			background: #fff;
+			border: 10px solid #ff6b6b;
+			box-shadow: 0 6px 14px rgba(0, 0, 0, .12);
+		}
+
+		/* Team */
+		.section-title {
+			text-align: center;
+			font-size: clamp(22px, 3.6vw, 28px);
+			margin: 24px 0;
+		}
+
+		.team {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 26px;
+		}
+
+		.card {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 18px;
+			text-align: center;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+		}
+
+		.avatar {
+			width: 220px;
+			height: 220px;
+			margin: 0 auto 12px;
+			border-radius: 50%;
+			background: #ffe6e6;
+			display: grid;
+			place-items: center;
+			overflow: hidden;
+		}
+
+		.name {
+			font-weight: 800;
+		}
+
+		.role {
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		/* Footer */
+		.footer {
+			margin-top: 32px;
+			background: #fff;
+			border-top: 1px solid var(--border);
+			padding: 28px 0;
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 2fr 1fr 1.4fr;
+			gap: 28px;
+		}
+
+		.footer .logo {
+			margin-bottom: 8px;
+		}
+
+		.footer a {
+			color: #2a87b3;
+			text-decoration: none;
+		}
+
+		.footer a:hover {
+			text-decoration: underline;
+		}
+
+		.copyright {
+			text-align: center;
+			color: var(--muted);
+			font-size: 12px;
+			padding-top: 10px;
+		}
+
+		@media (max-width: 900px) {
+			.hero {
+				grid-template-columns: 1fr;
+			}
+
+			.team {
+				grid-template-columns: 1fr;
+			}
+
+			.footer-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div data-include="shared/header.html"></div>
+	<script src="shared/include.js"></script>
+
+	<main class="wrap">
+		<section class="hero">
+			<div>
+				<h1><span class="logo-badge"></span> Quizzes</h1>
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+					cillum dolore eu fugiat nulla pariatur.
+				</p>
+				<div class="contact">
+					<div>✉️ congdinht2021@gmail.com</div>
+					<div>📞 +84 944 551 356</div>
+					<div>📍 123 Xuan Dinh, Bac Tu Liem, Ha Noi, Viet Nam</div>
+				</div>
+			</div>
+			<div class="ill">
+				<div class="clip">
+					<div class="page">
+						<div class="row" style="width: 60%"></div>
+						<div class="row" style="width: 75%"></div>
+						<div style="display:flex; align-items:center; gap:10px;">
+							<div class="tick"></div>
+							<div class="row" style="flex:1"></div>
+						</div>
+					</div>
+					<div class="pencil"></div>
+					<div class="clock"></div>
+				</div>
+			</div>
+		</section>
+
+		<h2 class="section-title">Our Team</h2>
+		<section class="team">
+			<div class="card">
+				<div class="avatar">🧔🏻‍♂️</div>
+				<div class="name">John Doe</div>
+				<div class="role">Front End Developer</div>
+			</div>
+			<div class="card">
+				<div class="avatar">🧔🏼‍♂️</div>
+				<div class="name">Jane Doe</div>
+				<div class="role">Back End Developer</div>
+			</div>
+			<div class="card">
+				<div class="avatar">🧑🏾‍🦱</div>
+				<div class="name">John Smith</div>
+				<div class="role">Full Stack Developer</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="wrap footer-grid">
+			<div>
+				<div class="logo"><span class="logo-badge"></span> <span>Quizzes</span></div>
+				<p style="color:var(--muted); max-width:560px;">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua.
+				</p>
+			</div>
+			<div>
+				<h4>Menu</h4>
+				<div><a href="#">Home</a></div>
+				<div><a href="#">Quizzes</a></div>
+				<div><a href="#">About</a></div>
+				<div><a href="#">Contact</a></div>
+			</div>
+			<div>
+				<h4>Contact</h4>
+				<div>✉️ <a href="mailto:congdinht2021@gmail.com">congdinht2021@gmail.com</a></div>
+				<div>📞 +84 944 551 356</div>
+				<div>📍 123 Xuan Dinh, Bac Tu Liem, Ha Noi, Viet Nam</div>
+			</div>
+		</div>
+		<div class="copyright">© May 2024 - ReactJS 19</div>
+	</footer>
+</body>
+
+</html>

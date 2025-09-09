@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>404 - Page not found</title>
+	<style>
+		:root {
+			--bg: #1eabd4;
+			--card: #ffffff;
+			--text: #24303a;
+			--muted: #6b7e8c;
+			--btn: #4cb3e4;
+			--btn-hover: #39a6db;
+			--shadow-blue: rgba(8, 121, 158, .35);
+		}
+
+		html, body { height: 100%; margin: 0; }
+
+		body {
+			background: var(--bg);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+			color: var(--text);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.container {
+			position: relative;
+			width: min(1280px, 96vw);
+			height: min(720px, 94vh);
+			box-sizing: border-box;
+		}
+
+		.card {
+			position: absolute;
+			top: 42%;
+			left: 44%;
+			transform: translate(-44%, -42%);
+			width: min(560px, 88vw);
+			background: var(--card);
+			border-radius: 12px;
+			box-shadow: 0 16px 40px rgba(0,0,0,.18);
+			padding: 28px 30px 26px;
+			text-align: center;
+			border: 1px solid rgba(0,0,0,.05);
+			z-index: 2;
+		}
+
+		.card h1 { margin: 0 0 14px; font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; }
+
+		.card p { margin: 0 0 18px; font-size: clamp(12px, 1.6vw, 14px); color: var(--muted); line-height: 1.5; }
+
+		.button {
+			display: block;
+			width: min(420px, 86%);
+			margin: 0 auto;
+			background: var(--btn);
+			color: #fff;
+			text-decoration: none;
+			padding: 12px 18px;
+			border-radius: 8px;
+			font-weight: 700;
+			transition: background .15s ease, transform .05s ease;
+		}
+		.button:hover { background: var(--btn-hover); }
+		.button:active { transform: translateY(1px); }
+
+		/* Question mark to the right of the card */
+		.question-wrap {
+			position: absolute;
+			right: max(14px, 2vw);
+			top: 12%;
+			width: clamp(260px, 28vw, 420px);
+			transform: translateX(24px);
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		/* Single white baseline with an upward semicircle bump under the question mark */
+		.baseline { position: absolute; left: 2.5%; right: 2.5%; bottom: 128px; height: 10px; background: #ffffff; border-radius: 10px; z-index: 2; }
+		.baseline::after { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 10px; background: rgba(9,120,158,.7); border-radius: 10px; z-index: -1; }
+		.bump-wrap { position: absolute; left: 76%; bottom: calc(128px + 10px); width: clamp(86px, 9vw, 110px); height: calc(clamp(86px, 9vw, 110px) / 2); transform: translateX(-50%); overflow: hidden; z-index: 2; clip-path: inset(0 0 50% 0); }
+		.bump { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: clamp(86px, 9vw, 110px); height: clamp(86px, 9vw, 110px); border: 10px solid #ffffff; background: transparent; border-radius: 50%; box-shadow: 18px 18px 0 0 var(--shadow-blue); }
+		.bump-wrap::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: calc(clamp(86px, 9vw, 110px) - 20px); height: calc(clamp(86px, 9vw, 110px) - 20px); background: var(--bg); border-radius: 50%; box-shadow: 34px 24px 0 0 var(--shadow-blue); }
+		/* Blue inner fill for the arch and extended right shadow */
+		.bfill { display: none; }
+		.bump-tail { position: absolute; left: calc(76% + 60px); bottom: calc(128px + 2px); width: 42px; height: 14px; background: #ffffff; transform: translateY(0) skewX(-20deg); border-radius: 8px; filter: drop-shadow(12px 12px 0 var(--shadow-blue)); z-index: 3; }
+		/* Right-cast shadows from the arch */
+		.bump-shadow { position: absolute; left: calc(76% + 18px); bottom: calc(128px - 8px); width: 140px; height: 16px; background: rgba(9,120,158,.35); transform: skewX(-25deg); border-radius: 10px; z-index: 1; }
+		.bump-shadow.alt { left: calc(76% + 36px); bottom: calc(128px - 22px); width: 120px; height: 12px; background: rgba(9,120,158,.25); }
+
+		@media (max-width: 1024px) { .card { left: 50%; transform: translate(-50%, -42%); } }
+		@media (max-width: 900px)  { .card { top: 46%; transform: translate(-50%, -46%); width: min(640px, 92vw); } .question-wrap{ display:none; } .baseline { left: 4%; right: 4%; bottom: 90px; } .bump-wrap { left: 72%; bottom: 90px; } .bump-tail { left: calc(72% + 48px); bottom: calc(90px + 2px); } .cap { left: calc(72% + 46px); bottom: calc(90px + 8px); } .bump-rect { left: calc(72% - 74px); bottom: 36px; width: 170px; height: 46px; } }
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<div class="card" role="alert" aria-live="polite">
+			<h1>404 - Page not found</h1>
+			<p>The page you are looking for might have been removed had its name changed or is temporarily unavailable.</p>
+			<a class="button" href="/">Back to Home</a>
+		</div>
+
+		<div class="question-wrap" aria-hidden="true">
+			<svg viewBox="0 0 520 560" width="100%" xmlns="http://www.w3.org/2000/svg">
+				<!-- Stacked hard shadows to emulate layered blue shapes in sample -->
+				<g fill="rgba(9,120,158,.35)" stroke="rgba(9,120,158,.35)" stroke-linecap="round" stroke-linejoin="round">
+					<path transform="translate(-8,16)" d="M344 36c-84-30-180 8-206 88-16 50 4 96 48 117 26 12 41 42 37 69l-2 14h60l2-14c8-55-22-108-77-129-28-11-38-36-29-63 14-44 75-67 132-46 56 21 88 78 70 132-11 33-30 57-66 88-28 25-44 51-47 80l-1 18h66l1-13c2-15 14-31 35-48 38-32 66-65 79-107C471 145 418 62 344 36z" stroke-width="18"/>
+					<path transform="translate(-16,28)" d="M344 36c-84-30-180 8-206 88-16 50 4 96 48 117 26 12 41 42 37 69l-2 14h60l2-14c8-55-22-108-77-129-28-11-38-36-29-63 14-44 75-67 132-46 56 21 88 78 70 132-11 33-30 57-66 88-28 25-44 51-47 80l-1 18h66l1-13c2-15 14-31 35-48 38-32 66-65 79-107C471 145 418 62 344 36z" stroke-width="14" opacity=".75"/>
+				</g>
+				<!-- Main mark: layered white strokes (outer thicker, inner thinner) -->
+				<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M344 36c-84-30-180 8-206 88-16 50 4 96 48 117 26 12 41 42 37 69l-2 14h60l2-14c8-55-22-108-77-129-28-11-38-36-29-63 14-44 75-67 132-46 56 21 88 78 70 132-11 33-30 57-66 88-28 25-44 51-47 80l-1 18h66l1-13c2-15 14-31 35-48 38-32 66-65 79-107C471 145 418 62 344 36z" stroke="#ffffff" stroke-width="24"/>
+					<path d="M344 36c-84-30-180 8-206 88-16 50 4 96 48 117 26 12 41 42 37 69l-2 14h60l2-14c8-55-22-108-77-129-28-11-38-36-29-63 14-44 75-67 132-46 56 21 88 78 70 132-11 33-30 57-66 88-28 25-44 51-47 80l-1 18h66l1-13c2-15 14-31 35-48 38-32 66-65 79-107C471 145 418 62 344 36z" stroke="#f4fbff" stroke-width="8"/>
+				</g>
+			</svg>
+		</div>
+
+		<div class="baseline"></div>
+		<div class="bump-wrap" aria-hidden="true"><div class="bump"></div><div class="bfill"></div></div>
+		<div class="bump-tail" aria-hidden="true"></div>
+		<div class="bump-shadow" aria-hidden="true"></div>
+		<div class="bump-shadow alt" aria-hidden="true"></div>
+	</div>
+</body>
+</html> 
